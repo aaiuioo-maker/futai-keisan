@@ -1156,6 +1156,18 @@
     setTimeout(typeKuroro, c === '\n' ? 380 : c === '…' ? 220 : 70);
   }
 
+  // ===== オープニングを出すかどうか =====
+  // いまはオープニングを出さずに、すぐ計算の画面にする。
+  // 復活させるときは、下の false を true に変えるだけでよい（オープニングの絵・セリフ・音はそのまま残してある）
+  const SHOW_OPENING = false;
+  if (!SHOW_OPENING) {
+    openingDone = true;
+    document.getElementById('opening').style.display = 'none';
+    document.getElementById('main').classList.add('active');
+    loadSavedWeights();
+    setupDirectInputs();
+  }
+
   // オープニング: 1回目のタップでクロロ登場 → セリフ → もう1回タップで本編へ
   document.getElementById('opening').addEventListener('click', () => {
     if (openingDone) return;
